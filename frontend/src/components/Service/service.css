@@ -1,0 +1,797 @@
+/* Hindi only: Times New Roman has no Devanagari glyphs */
+@import url("https://fonts.googleapis.com/css2?family=Mukta:wght@400;500;600;700;800&display=swap");
+
+/* =====================================================================
+   SERVICES SECTION  -  coal black / antique gold / ember orange, Times New Roman
+
+   1. Theme tokens      6. Card: media
+   2. Base              7. Card: body + button
+   3. Intro             8. Closing CTA band
+   4. Filters           9. Motion
+   5. Grid + bento     10. Screen sizes + accessibility
+
+   Change colours ONLY in the THEME block.
+   Which cards are double-width is set by  wide: true  in servicedata.js.
+   ===================================================================== */
+
+/* ---------- 1. Theme tokens ---------- */
+.svc {
+  /* border radius is size-based: tokens shrink on smaller screens */
+  --svc-r-sm: 10px;
+  --svc-r-md: 18px;
+  --svc-r-xl: 32px;
+  --svc-radius: var(--svc-r-md); /* kept for existing references */
+
+  /* ===== THEME ===== */
+  --svc-bg: #0b0907;
+  --svc-card: #17120c;
+  --svc-card-2: #0f0b08;
+
+  --svc-gold: #e0b45a;
+  --svc-gold-light: #f4d78f;
+  --svc-gold-soft: rgba(224, 180, 90, 0.3);
+  --svc-orange: #ff4d06;
+  --svc-orange-2: #ff7a1f;
+  --svc-on-orange: #0a0a0a; /* black on #FF4D06 = 6:1 contrast, white would be 3:1 */
+
+  --svc-text: #f8f1e4;
+  --svc-muted: #bcb19c;
+  --svc-soft: #e6dcc6;
+  /* ===== /THEME ===== */
+
+  --svc-font: "Times New Roman", Times, "Liberation Serif", serif;
+
+  --svc-gap: clamp(0.9rem, 1.8vw, 1.5rem);
+  --svc-pad-x: clamp(0.9rem, 4vw, 3.5rem);
+  --svc-pad-y: clamp(2.5rem, 6vw, 5rem);
+}
+
+/* ---------- 2. Base ---------- */
+.svc {
+  position: relative;
+  box-sizing: border-box;
+  width: 100%;
+  padding: var(--svc-pad-y) var(--svc-pad-x);
+  border: 1px solid rgba(224, 180, 90, 0.14);
+  border-radius: var(--svc-r-xl);
+  color: var(--svc-text);
+  background:
+    radial-gradient(44rem 20rem at 50% 0%, rgba(255, 77, 6, 0.12), transparent 70%),
+    radial-gradient(60rem 28rem at 0% 0%, rgba(224, 180, 90, 0.14), transparent 70%),
+    radial-gradient(50rem 26rem at 100% 100%, rgba(255, 77, 6, 0.13), transparent 70%),
+    radial-gradient(rgba(224, 180, 90, 0.13) 1px, transparent 1.6px) 0 0 / 24px 24px,
+    var(--svc-bg);
+  font-family: var(--svc-font);
+  line-height: 1.65;
+  -webkit-text-size-adjust: 100%;
+}
+
+.svc *,
+.svc *::before,
+.svc *::after {
+  box-sizing: border-box;
+}
+
+.svc:lang(hi) {
+  --svc-font: "Mukta", "Noto Sans Devanagari", system-ui, sans-serif;
+  line-height: 1.7;
+}
+
+/* ---------- 3. Intro ---------- */
+.svc__intro {
+  max-width: 52rem;
+  margin: 0 auto clamp(1.6rem, 4vw, 2.6rem);
+  text-align: center;
+}
+
+.svc__eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  margin: 0 0 1.1rem;
+  padding: 0.4rem 1.1rem;
+  color: var(--svc-gold);
+  background: rgba(224, 180, 90, 0.07);
+  border: 1px solid var(--svc-gold-soft);
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.24em;
+  line-height: 1.3;
+}
+
+.svc__eyebrow::before {
+  content: "";
+  flex: 0 0 auto;
+  width: 0.5rem;
+  height: 0.5rem;
+  background: var(--svc-orange);
+  border-radius: 50%;
+  box-shadow: 0 0 0 4px rgba(255, 77, 6, 0.22);
+}
+
+.svc:lang(hi) .svc__eyebrow {
+  letter-spacing: 0.04em;
+}
+
+.svc__section-title {
+  margin: 0;
+  color: var(--svc-text);
+  font-size: clamp(2.4rem, 6.5vw, 4.4rem);
+  font-weight: 700;
+  line-height: 1.06;
+  letter-spacing: -0.01em;
+  text-shadow: 0 2px 30px rgba(224, 180, 90, 0.2);
+  text-wrap: balance;
+}
+
+/* ornament: gold rules with an ember diamond (colours are inside the data-URI) */
+.svc__section-title::after {
+  content: "";
+  display: block;
+  width: 11rem;
+  height: 1rem;
+  margin: 1.1rem auto 0;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 16'%3E%3Cpath d='M2 8h72M106 8h72' stroke='%23e0b45a' stroke-opacity='.75' stroke-linecap='round'/%3E%3Cpath d='M90 1.5l6.5 6.5-6.5 6.5L83.5 8z' fill='%23ff4d06' stroke='%23e0b45a'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+.svc__section-description {
+  max-width: 40rem;
+  margin: 1.1rem auto 0;
+  color: var(--svc-muted);
+  font-size: clamp(1.05rem, 0.4vw + 1rem, 1.2rem);
+  line-height: 1.75;
+  text-wrap: pretty;
+}
+
+/* ---------- 4. Filters ---------- */
+.svc__filters {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.6rem;
+  max-width: 52rem;
+  margin: 0 auto;
+}
+
+.svc__filter {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  min-height: 2.9rem; /* comfortable touch target */
+  padding: 0.35rem 0.45rem 0.35rem 1.15rem;
+  color: var(--svc-soft);
+  background: rgba(255, 255, 255, 0.035);
+  border: 1px solid var(--svc-gold-soft);
+  border-radius: 999px;
+  font-family: var(--svc-font);
+  font-size: 1.05rem;
+  font-weight: 600;
+  line-height: 1.2;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    color 0.2s ease,
+    background 0.2s ease,
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.svc__filter-count {
+  display: inline-grid;
+  place-items: center;
+  min-width: 1.95rem;
+  height: 1.95rem;
+  padding: 0 0.45rem;
+  color: var(--svc-gold);
+  background: rgba(224, 180, 90, 0.14);
+  border-radius: 999px;
+  font-size: 0.95rem;
+  font-weight: 700;
+  transition:
+    color 0.2s ease,
+    background 0.2s ease;
+}
+
+.svc__filter:hover {
+  color: #fff;
+  background: rgba(224, 180, 90, 0.09);
+  border-color: var(--svc-gold);
+}
+
+.svc__filter.is-active {
+  color: var(--svc-on-orange);
+  background: linear-gradient(135deg, var(--svc-orange), var(--svc-orange-2));
+  border-color: transparent;
+  box-shadow: 0 10px 22px -12px rgba(255, 77, 6, 0.9);
+}
+
+.svc__filter.is-active .svc__filter-count {
+  color: var(--svc-gold-light);
+  background: #0a0a0a;
+}
+
+.svc__filter:focus-visible {
+  outline: 2px solid var(--svc-gold-light);
+  outline-offset: 3px;
+}
+
+.svc__count {
+  margin: 0.9rem 0 clamp(1.4rem, 3vw, 2rem);
+  color: var(--svc-muted);
+  font-size: 1rem;
+  font-style: italic;
+  text-align: center;
+}
+
+.svc:lang(hi) .svc__count {
+  font-style: normal;
+}
+
+/* ---------- 5. Grid + bento ---------- */
+.svc__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-auto-flow: dense;
+  gap: var(--svc-gap);
+  max-width: 1280px;
+  margin-inline: auto;
+}
+
+/* ---------- card shell ---------- */
+.svc__card {
+  position: relative;
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid transparent;
+  border-radius: var(--svc-r-md);
+  /* gold-to-ember rim light on the border */
+  background:
+    linear-gradient(180deg, var(--svc-card), var(--svc-card-2)) padding-box,
+    linear-gradient(
+        150deg,
+        rgba(224, 180, 90, 0.6),
+        rgba(224, 180, 90, 0.08) 38%,
+        rgba(255, 77, 6, 0.1) 68%,
+        rgba(255, 77, 6, 0.55)
+      )
+      border-box;
+  box-shadow: 0 14px 30px -20px rgba(0, 0, 0, 0.8);
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+/* gold-to-ember line draws across the top on hover */
+.svc__card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 4;
+  width: 0;
+  height: 4px;
+  background: linear-gradient(90deg, var(--svc-gold-light), var(--svc-orange));
+  transition: width 0.45s ease;
+}
+
+.svc__card:hover {
+  transform: translateY(-7px);
+  background:
+    linear-gradient(180deg, var(--svc-card), var(--svc-card-2)) padding-box,
+    linear-gradient(
+        150deg,
+        rgba(244, 215, 143, 0.95),
+        rgba(224, 180, 90, 0.3) 40%,
+        rgba(255, 77, 6, 0.35) 65%,
+        rgba(255, 77, 6, 0.95)
+      )
+      border-box;
+  box-shadow:
+    0 26px 46px -22px rgba(255, 77, 6, 0.5),
+    0 0 0 1px rgba(255, 77, 6, 0.1);
+}
+
+.svc__card:hover::before {
+  width: 100%;
+}
+
+/* ---------- 6. Card: media ---------- */
+.svc__media {
+  position: relative;
+  flex: 0 0 auto;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: linear-gradient(140deg, #2a2013, #0b0907);
+}
+
+.svc__media img {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: saturate(1.05) contrast(1.06);
+  transition: transform 0.6s ease;
+}
+
+.svc__card:hover .svc__media img {
+  transform: scale(1.07);
+}
+
+/* shown when an image fails to load */
+.svc__image-fallback {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 70% 25%, rgba(224, 180, 90, 0.25), transparent 55%),
+    repeating-linear-gradient(-45deg, rgba(255, 255, 255, 0.045) 0 2px, transparent 2px 14px),
+    linear-gradient(140deg, #2a2013, #0b0907);
+}
+
+/* dark fade so the title always reads */
+.svc__media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(
+    to top,
+    rgba(11, 9, 7, 0.97) 0%,
+    rgba(11, 9, 7, 0.6) 40%,
+    transparent 78%
+  );
+  pointer-events: none;
+}
+
+/* ember glow rises from the bottom on hover */
+.svc__media::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(to top, rgba(255, 77, 6, 0.6), transparent 60%);
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  pointer-events: none;
+}
+
+.svc__card:hover .svc__media::before {
+  opacity: 1;
+}
+
+.svc__badge {
+  position: absolute;
+  top: 0.85rem;
+  left: 0.85rem;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  max-width: calc(100% - 1.7rem);
+  padding: 0.3rem 0.9rem 0.3rem 0.3rem;
+  color: var(--svc-gold-light);
+  background: rgba(11, 9, 7, 0.72);
+  border: 1px solid var(--svc-gold-soft);
+  border-radius: 999px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  line-height: 1.2;
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+}
+
+.svc:lang(hi) .svc__badge {
+  font-size: 0.85rem;
+  letter-spacing: 0;
+}
+
+/* icon sits in a gold disc */
+.svc__badge-icon {
+  flex: 0 0 auto;
+  width: 1.7rem;
+  height: 1.7rem;
+  padding: 0.3rem;
+  color: var(--svc-on-orange);
+  background: linear-gradient(135deg, var(--svc-gold-light), var(--svc-gold));
+  border-radius: 50%;
+}
+
+.svc__heading {
+  position: absolute;
+  right: 1.1rem;
+  bottom: 1rem;
+  left: 1.1rem;
+  z-index: 2;
+}
+
+.svc__title {
+  margin: 0;
+  color: #fff;
+  font-size: clamp(1.45rem, 0.6vw + 1.3rem, 1.8rem);
+  font-weight: 700;
+  line-height: 1.15;
+  overflow-wrap: break-word;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.7);
+}
+
+.svc__subtitle {
+  margin: 0.3rem 0 0;
+  color: var(--svc-gold-light);
+  font-size: 1.02rem;
+  font-style: italic;
+  line-height: 1.4;
+}
+
+.svc:lang(hi) .svc__subtitle {
+  font-style: normal;
+}
+
+/* ---------- 7. Card: body + button ---------- */
+.svc__body {
+  position: relative;
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: 1.1rem;
+  overflow: hidden;
+  padding: 1.3rem 1.25rem 1.25rem;
+}
+
+.svc__body > :not(.svc__watermark) {
+  position: relative;
+  z-index: 1;
+}
+
+/* big faint service icon behind the text: depth without extra images */
+.svc__watermark {
+  position: absolute;
+  right: -1.4rem;
+  bottom: -1.4rem;
+  z-index: 0;
+  width: clamp(7rem, 42%, 10.5rem);
+  height: auto;
+  aspect-ratio: 1;
+  color: var(--svc-gold);
+  opacity: 0.07;
+  stroke-width: 1.1;
+  pointer-events: none;
+  transition:
+    opacity 0.35s ease,
+    transform 0.6s ease;
+}
+
+.svc__card:hover .svc__watermark {
+  opacity: 0.14;
+  transform: rotate(-6deg) scale(1.06);
+}
+
+.svc__desc {
+  display: -webkit-box;
+  overflow: hidden;
+  margin: 0;
+  color: var(--svc-muted);
+  font-size: 1.05rem;
+  line-height: 1.65;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+  -webkit-box-orient: vertical;
+}
+
+.svc__points {
+  display: grid;
+  gap: 0.6rem;
+  margin: 0;
+  padding: 1.1rem 0 0;
+  background: linear-gradient(90deg, var(--svc-gold-soft), transparent) top / 100% 1px no-repeat;
+  list-style: none;
+}
+
+.svc__points li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+  color: var(--svc-soft);
+  font-size: 1rem;
+  line-height: 1.45;
+}
+
+.svc__check {
+  flex: 0 0 auto;
+  width: 1.15rem;
+  height: 1.15rem;
+  margin-top: 0.12rem;
+  color: var(--svc-gold);
+}
+
+/* button: ember pill, turns gold on hover */
+.svc__btn {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  min-height: 3.2rem;
+  margin-top: auto;
+  padding: 0.35rem 0.4rem 0.35rem 1.3rem;
+  color: var(--svc-on-orange);
+  background: linear-gradient(135deg, var(--svc-orange), var(--svc-orange-2));
+  border-radius: 999px;
+  box-shadow: 0 10px 22px -12px rgba(255, 77, 6, 0.9);
+  font-family: var(--svc-font);
+  font-size: 1.08rem;
+  font-weight: 700;
+  text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    background 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+/* the arrow sits in a dark disc */
+.svc__btn svg {
+  flex: 0 0 auto;
+  width: 2.4rem;
+  height: 2.4rem;
+  padding: 0.6rem;
+  color: var(--svc-gold-light);
+  background: #0a0a0a;
+  border-radius: 50%;
+  transition:
+    color 0.25s ease,
+    transform 0.25s ease;
+}
+
+.svc__btn:hover {
+  background: linear-gradient(135deg, var(--svc-gold-light), var(--svc-gold));
+  box-shadow: 0 10px 22px -12px rgba(224, 180, 90, 0.9);
+}
+
+.svc__btn:hover svg {
+  color: var(--svc-orange);
+  transform: translateX(2px);
+}
+
+.svc__btn:focus-visible {
+  outline: 2px solid var(--svc-gold-light);
+  outline-offset: 3px;
+}
+
+/* ---------- 8. Closing CTA band ---------- */
+.svc__cta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem 2.5rem;
+  max-width: 1280px;
+  margin: clamp(1.8rem, 4vw, 3rem) auto 0;
+  padding: clamp(1.4rem, 3vw, 2.2rem) clamp(1.25rem, 3.5vw, 2.6rem);
+  border: 1px solid transparent;
+  border-radius: var(--svc-r-md);
+  background:
+    radial-gradient(32rem 14rem at 100% 0%, rgba(255, 77, 6, 0.24), transparent 70%) padding-box,
+    radial-gradient(26rem 12rem at 0% 100%, rgba(224, 180, 90, 0.16), transparent 70%) padding-box,
+    linear-gradient(180deg, var(--svc-card), var(--svc-card-2)) padding-box,
+    linear-gradient(
+        150deg,
+        rgba(224, 180, 90, 0.6),
+        rgba(224, 180, 90, 0.08) 40%,
+        rgba(255, 77, 6, 0.55)
+      )
+      border-box;
+}
+
+.svc__cta-text {
+  min-width: 0;
+}
+
+.svc__cta-title {
+  margin: 0;
+  color: var(--svc-text);
+  font-size: clamp(1.5rem, 1.2vw + 1.2rem, 2.1rem);
+  font-weight: 700;
+  line-height: 1.2;
+  text-wrap: balance;
+}
+
+.svc__cta-desc {
+  max-width: 38rem;
+  margin: 0.5rem 0 0;
+  color: var(--svc-muted);
+  font-size: 1.08rem;
+  line-height: 1.65;
+}
+
+.svc__btn--cta {
+  display: inline-flex;
+  flex: 0 0 auto;
+  min-width: 15rem;
+  margin-top: 0;
+}
+
+/* ---------- 9. Motion ---------- */
+/* cards rise in one after another, only after the visitor changes the filter */
+@keyframes svc-rise {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.svc__grid.is-animated .svc__card {
+  animation: svc-rise 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+  animation-delay: calc(var(--i, 0) * 70ms);
+}
+
+/* ---------- 10. Screen sizes + accessibility ---------- */
+
+/* phones in portrait stay single column; very small phones tighten up */
+@media (max-width: 23.75rem) {
+  .svc__eyebrow {
+    letter-spacing: 0.16em;
+  }
+
+  .svc__filter {
+    padding-left: 0.95rem;
+    font-size: 1rem;
+  }
+
+  .svc__body {
+    padding: 1.1rem 1rem 1rem;
+  }
+
+  .svc__btn--cta {
+    min-width: 0;
+  }
+}
+
+@media (max-width: 35rem) {
+  .svc {
+    --svc-r-sm: 8px;
+    --svc-r-md: 12px;
+    --svc-r-xl: 16px;
+  }
+
+  .svc__section-title::after {
+    width: 9rem;
+  }
+}
+
+/* CTA stacks on small screens: text first, full-width button below */
+@media (max-width: 47.99rem) {
+  .svc__cta {
+    flex-direction: column;
+    align-items: stretch;
+    text-align: center;
+  }
+
+  .svc__cta-desc {
+    margin-inline: auto;
+  }
+
+  .svc__btn--cta {
+    width: 100%;
+  }
+}
+
+/* tablets and up: 2 columns, featured cards span both and go horizontal */
+@media (min-width: 40rem) {
+  .svc__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .svc__grid:not(.is-filtered) .svc__card--wide {
+    grid-column: span 2;
+    flex-direction: row;
+  }
+
+  .svc__grid:not(.is-filtered) .svc__card--wide .svc__media {
+    flex: 0 0 46%;
+    min-height: 18rem;
+    aspect-ratio: auto;
+  }
+
+  .svc__grid:not(.is-filtered) .svc__card--wide .svc__body {
+    flex: 1 1 0;
+    justify-content: center;
+    min-width: 0;
+    padding: clamp(1.3rem, 2.4vw, 1.9rem);
+  }
+
+  .svc__grid:not(.is-filtered) .svc__card--wide .svc__desc {
+    -webkit-line-clamp: 4;
+    line-clamp: 4;
+  }
+
+  .svc__grid:not(.is-filtered) .svc__card--wide .svc__title {
+    font-size: clamp(1.7rem, 1vw + 1.4rem, 2.2rem);
+  }
+}
+
+@media (max-width: 60rem) {
+  .svc {
+    --svc-r-sm: 10px;
+    --svc-r-md: 14px;
+    --svc-r-xl: 24px;
+  }
+}
+
+/* desktops: 4-column bento (1w,2,3 / 4,5,6w / 7w,8w) */
+@media (min-width: 75rem) {
+  .svc__grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .svc__media {
+    aspect-ratio: 4 / 3;
+  }
+
+  .svc__title {
+    font-size: clamp(1.45rem, 0.3vw + 1.3rem, 1.7rem);
+  }
+}
+
+@media (min-width: 100rem) {
+  .svc__grid,
+  .svc__cta {
+    max-width: 1440px;
+  }
+}
+
+/* short landscape phones */
+@media (orientation: landscape) and (max-height: 520px) {
+  .svc {
+    --svc-pad-y: 1.25rem;
+  }
+
+  .svc__media {
+    aspect-ratio: 2 / 1;
+  }
+
+  .svc__body {
+    gap: 0.7rem;
+    padding: 0.9rem;
+  }
+}
+
+/* touch screens have no hover: keep the action visible on press instead */
+@media (hover: none) {
+  .svc__card:hover {
+    transform: none;
+  }
+
+  .svc__btn:active {
+    background: linear-gradient(135deg, var(--svc-gold-light), var(--svc-gold));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .svc__card,
+  .svc__card::before,
+  .svc__media img,
+  .svc__media::before,
+  .svc__watermark,
+  .svc__filter,
+  .svc__btn,
+  .svc__btn svg {
+    transition: none;
+  }
+
+  .svc__grid.is-animated .svc__card {
+    animation: none;
+  }
+
+  .svc__card:hover,
+  .svc__card:hover .svc__media img,
+  .svc__card:hover .svc__watermark,
+  .svc__btn:hover svg {
+    transform: none;
+  }
+}
