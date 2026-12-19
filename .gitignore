@@ -1,0 +1,41 @@
+# Environment secrets
+.env
+.env.*
+!.env.example
+backend/.env
+
+# Python
+__pycache__/
+*.py[cod]
+venv/
+.venv/
+
+# Node
+node_modules/
+frontend/node_modules/
+# Frontend environment files
+frontend/.env
+frontend/.env.*
+!frontend/.env.example
+# Build files
+frontend/build/
+frontend/dist/
+build/
+dist/
+
+# Private uploads and logs
+backend/private_uploads/
+*.log
+logs/
+
+# Database backups
+*.sql
+*.sql.gz
+*.dump
+*.bak
+
+# IDE and OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
