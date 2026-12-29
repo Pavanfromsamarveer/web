@@ -199,11 +199,11 @@ def admin_login(
         )
 
     # Clear failed attempts after successful login.
-    db.execute(
-        delete(AdminLoginAttempt).where(
-            AdminLoginAttempt.ip_address == ip_address,
-        )
-    )
+  #  db.execute(
+     #   delete(AdminLoginAttempt).where(
+    #        AdminLoginAttempt.ip_address == ip_address,
+   #     )
+   # )
 
     # Create a unique server-side session.
     session_id = uuid.uuid4().hex

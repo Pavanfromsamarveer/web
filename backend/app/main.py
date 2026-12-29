@@ -27,7 +27,7 @@ allowed_origins = [
     origin.strip()
     for origin in os.getenv(
         "CORS_ORIGINS",
-        "https://www.samarveerautoandlubes.com,https://samarveerautoandlubes.com",
+        "https://www.samarveerautoandlubes.com,http://localhost:3000,http://localhost:8000",
     ).split(",")
     if origin.strip()
 ]
@@ -36,7 +36,7 @@ allowed_origins = [
 app.add_middleware(
     CORSMiddleware,
     allow_origins=allowed_origins,
-    allow_credentials=False,
+    allow_credentials=True,
     allow_methods=["GET", "POST", "PATCH", "OPTIONS"],
     allow_headers=["Authorization", "Content-Type"],
 )

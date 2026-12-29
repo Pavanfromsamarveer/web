@@ -2,6 +2,7 @@
 .env
 .env.*
 !.env.example
+!.env.docker.example
 backend/.env
 
 # Python
@@ -39,3 +40,8 @@ logs/
 .idea/
 .DS_Store
 Thumbs.db
+
+.env
+.env.*
+!.env.example
+!.env.docker.example

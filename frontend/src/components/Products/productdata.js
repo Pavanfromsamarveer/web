@@ -21,5 +21,6 @@ export const clients = [
   { name: "Prism", logo: "/prism.webp" },
   { name: "DRA", logo: "/dra.webp" },
   { name: "Adani", logo: "./adani.webp" },
+  { name: "Reliance Cement", logo: "./images/reliance.png" },
   
 ];
