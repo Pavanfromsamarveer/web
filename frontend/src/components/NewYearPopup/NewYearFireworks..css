@@ -1,0 +1,50 @@
+.ny-overlay { backdrop-filter: none; -webkit-backdrop-filter: none; background: rgba(4, 10, 17, 0.9); }
+
+.ny-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.ny-wrap { position: relative; z-index: 2; }
+
+.ny-modal { max-height: 88dvh; }
+.ny-close:focus-visible, .ny-button:focus-visible { outline: 3px solid #ffd166; outline-offset: 2px; }
+
+@media (max-width: 720px) {
+  .ny-modal { width: min(380px, 90vw); max-height: 76dvh; overflow-x: hidden; }
+  .ny-left { padding: 24px 20px 18px; }
+  .ny-eyebrow { margin-bottom: 10px; }
+  .ny-main-title { font-size: 22px; }
+  .ny-year { font-size: 76px; letter-spacing: -3px; }
+  .ny-gold-line { margin: 6px auto 10px; }
+  .ny-headline { font-size: 18px; }
+  .ny-message { font-size: 12.5px; line-height: 1.6; }
+  .ny-left-footer, .ny-brand-message, .ny-small-footer, .ny-brand-divider { display: none; }
+  .ny-right { padding: 16px 20px 20px; gap: 10px; }
+  .ny-logo-frame { width: 76px; height: 76px; }
+  .ny-brand-name { margin-top: 0; font-size: 11px; }
+  .ny-wish-text { font-size: 16px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ny-wish { animation: none; }
+}
+
+.ny-wish {
+  position: relative;
+  z-index: 2;
+  max-width: 720px;
+  text-align: center;
+  color: #fff;
+  cursor: pointer;
+  text-shadow: 0 2px 14px #000;
+  animation: nyModalIn 0.8s ease both;
+}
+.ny-wish p { margin: 0; }
+.ny-wish-title { font: 800 clamp(30px, 7vw, 62px)/1.2 Georgia, serif; color: #ffe2a0; }
+.ny-wish-year { font-size: clamp(90px, 22vw, 180px); font-weight: 900; line-height: 1.1; color: #ffd166; }
+.ny-wish .ny-wish-message { margin: 10px auto 18px; font-size: clamp(14px, 2.4vw, 19px); line-height: 1.7; }
+.ny-wish-from { font-size: 13px; line-height: 1.8; color: #e9ca87; }

@@ -20,7 +20,7 @@ function HomeSEO() {
 
   return (
     <SEO
-      title="Coal Mining, Logistics & Mineral Transportation | Samarveer"
+      title="Coal Mining, Logistics & Mineral Transportation | Samarveer Auto & Lubes Pvt. Ltd."
       description="Samarveer provides integrated coal mining support, overburden removal, coal and mineral transportation, industrial fuel and automotive product solutions."
       path="/"
       jsonLd={jsonLd}

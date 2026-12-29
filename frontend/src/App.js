@@ -27,6 +27,7 @@ import MiningTransportation from "./pages/miningandtransportation/miningandtrans
 import SEO from "./components/SEO/SEO";
 import { Analytics } from "@vercel/analytics/react"
 import { SpeedInsights } from "@vercel/speed-insights/react"
+import NewYearPopup from "./components/NewYearPopup/NewYearPopup";
 
 
 function HomePage() {
@@ -52,12 +53,11 @@ function HomePage() {
 function App() {
   return (
    <>
+    <NewYearPopup/>
     <SpeedInsights />
     
     <Analytics/>
     <Navbar />
-    
-
     <ScrollToTop/>
     <VisitorTracker/>
     <Routes>
@@ -88,7 +88,7 @@ function App() {
       <Route path="/contact" element={
         <>
           <SEO
-            title="Contact Samarveer | Mining & Industrial Service Enquiries"
+            title="Contact Samarveer Auto & Lubes Pvt. Ltd. | Mining & Industrial Service Enquiries"
             description="Contact Samarveer for mining, overburden removal, coal transportation, fuel supply and automotive product enquiries."
             path="/contact"
           />

@@ -10,7 +10,7 @@
 // Works on: companyInfo.logoImg, badges, stats, pillars, coreValues, branches.list
 
 export const companyInfo = {
-  name: "SAMARVEER GROUPS",
+  name: "Samarveer Auto & Lubes",
   suffix: "PVT. LTD.",
   logoImg: "./logo.png", // e.g. logoImg: companyLogo  (replaces the gear logo)
   tagline: "Your Trusted Partner in Commercial Vehicle & Mining Solutions",

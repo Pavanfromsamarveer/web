@@ -2,6 +2,8 @@ import React, { useCallback, useEffect, useMemo, useRef, useState } from "react"
 import { createPortal } from "react-dom";
 import "./career.css";
 import "./career-jd.css";
+import "./career-newyear.css";
+import Fireworks from "../../components/NewYearPopup/Fireworks";
 import {
   pageHeader, stats, vision, values, divisions, hiring, perks, faqs,
   openings, locations, applyForm, contact,
@@ -112,9 +114,11 @@ const buildJD = (job) => {
 };
 /* ---------- end job description helpers ---------- */
 
-/* ---------- New Year 2027 decoration (hides after 5 January) ---------- */
+/* ---------- New Year 2027 decoration (hides from 8 January) ---------- */
+const isNewYearSeason = () => new Date() < new Date(2027, 0, 8);
+
 const NewYearHero = () => {
-  if (new Date() >= new Date(2027, 0, 6)) return null;
+  if (!isNewYearSeason()) return null;
   return (
     <>
       <div className="cr-confetti" aria-hidden="true">
@@ -462,6 +466,7 @@ const Career = () => {
       {/* HERO */}
       <header className="cr-hero">
         {pageHeader.heroImg && <img className="cr-hero-img" src={pageHeader.heroImg} alt="" aria-hidden="true" />}
+        {isNewYearSeason() && <Fireworks />}
         <div className="cr-wrap cr-hero-inner">
           <div className="cr-hero-copy">
             <NewYearHero />

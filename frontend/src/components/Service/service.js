@@ -70,10 +70,12 @@ const ServiceCard = ({ item, basePath, onOpen }) => {
         ) : (
           <img
             src={item.image}
-            alt={`${item.title} services by Samarveer`}
+            alt={item.title}
             loading="lazy"
             decoding="async"
-            onError={handleImageError}
+            width="640"
+            height="400"
+            onError={() => setImageFailed(true)}
           />
         )}
 
