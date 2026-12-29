@@ -24,9 +24,18 @@ const DieselSupply = () => {
   return (
    <>
     <SEO 
-      title= "Industrial Diesel & Fuel Supply Solutions | Samarveergroups"
-      description= "Supporting mining, transportation and industrial operations with fuel supply solutions aligned with operational demand and business requirements."
+      title="Industrial Diesel & Fuel Supply Solutions | Samarveer"
+      description="Bulk diesel and commercial fuel supply solutions supporting mining, transportation and industrial operations."
       path="/mining-transportation/diesel-and-fuel-supply"
+      jsonLd={{
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://samarveerautoandlubes.com/" },
+          { "@type": "ListItem", "position": 2, "name": "Mining & Transportation", "item": "https://samarveerautoandlubes.com/mining-transportation" },
+          { "@type": "ListItem", "position": 3, "name": "Diesel & Fuel Supply", "item": "https://samarveerautoandlubes.com/mining-transportation/diesel-and-fuel-supply" },
+        ],
+      }}
     />
   
     <section className="ds-section" id="diesel-supply-fuel-station">

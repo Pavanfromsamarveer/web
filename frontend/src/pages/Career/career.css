@@ -146,6 +146,70 @@
 .cr-tags span { padding: 4px 10px; border-radius: calc(var(--cr-r-sm) - 2px); background: var(--cr-bg); font-size: 12.5px; font-weight: 500; color: #333b47; }
 .cr-tags i { margin-right: 4px; color: var(--cr-accent-dark); }
 .cr-skeleton { height: 112px; border-left-color: var(--cr-line); background: linear-gradient(90deg, #fff 25%, #eef0f3 50%, #fff 75%); background-size: 200% 100%; animation: cr-shimmer 1.4s linear infinite; }
+
+/* ===== 3D NEW YEAR ANIMATION ===== */
+.cr-year { perspective: 700px; margin-bottom: 18px; }
+
+.cr-year-spin {
+  position: relative;
+  display: inline-block;
+  transform-style: preserve-3d;
+  animation: cr-swing 6s ease-in-out infinite alternate;
+}
+
+.cr-year-spin span {
+  position: absolute;
+  inset: 0;
+  font: 800 clamp(64px, 12vw, 128px)/1 "Archivo", sans-serif;
+  color: #8a6a24; /* dark sides give the depth */
+}
+
+.cr-year-spin span:first-child {
+  position: relative;
+  display: block;
+  color: #f3d999;
+  text-shadow: 0 0 28px rgba(230, 195, 116, 0.5);
+}
+
+@keyframes cr-swing {
+  from { transform: rotateY(-28deg) rotateX(8deg); }
+  to   { transform: rotateY(28deg) rotateX(-4deg); }
+}
+
+.cr-confetti {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 0;
+  pointer-events: none;
+}
+
+.cr-confetti i {
+  position: absolute;
+  top: -20px;
+  width: 8px;
+  height: 14px;
+  background: #e6c374;
+  opacity: 0;
+  animation: cr-fall 9s linear infinite;
+}
+
+.cr-confetti i:nth-child(3n) { background: #fff4d6; }
+.cr-confetti i:nth-child(3n + 1) { background: #d7263d; }
+
+@keyframes cr-fall {
+  0%   { transform: translate3d(0, 0, 0) rotate3d(1, 1, 0, 0deg); opacity: 0; }
+  10%  { opacity: 0.8; }
+  100% { transform: translate3d(30px, 560px, 0) rotate3d(1, 1, 0.5, 720deg); opacity: 0; }
+}
+
+@media (max-width: 640px) {
+  .cr-confetti i:nth-child(even) { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cr-year-spin { animation: none; transform: rotateY(-18deg); }
+  .cr-confetti { display: none; }
+}
 @keyframes cr-shimmer { to { background-position: -200% 0; } }
 
 .cr-empty { display: flex; gap: 16px; padding: 24px; border-radius: var(--cr-r-lg); background: #fff; border: 2px dashed #c3cad4; }

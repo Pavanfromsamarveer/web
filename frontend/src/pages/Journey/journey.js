@@ -49,9 +49,17 @@ const Journey = () => {
   return (
    <>
     <SEO
-      title= "Our Journey | SamarveerGroup"
-      description= "Our 28+ years of legacy is asking something like strong and bigger message to clients, our trust and growth is another level highest impact in across india."
+      title="Our Journey | Samarveer Auto & Lubes Pvt. Ltd."
+      description="Explore Samarveer's company journey and the development of its mining, transportation, fuel and automotive solutions."
       path="/journey"
+      jsonLd={{
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://samarveerautoandlubes.com/" },
+          { "@type": "ListItem", "position": 2, "name": "Our Journey", "item": "https://samarveerautoandlubes.com/journey" },
+        ],
+      }}
     />
     <section className="jr-section" id="company-journey" ref={rootRef}>
       <div className="jr-wrap">

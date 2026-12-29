@@ -25,9 +25,17 @@ const CompanyOverview = () => {
   return (
    <>
     <SEO
-      title="About Us | SamarveerGroup"
-      description="SamarveerGroup India's Top level of Industrial Solution & Resource Management Company, Top OB-Removal Services Provided, Across India Auto Parts & Lubes whole sale,  Bulk Distributer."
+      title="About Samarveer | Mining, Logistics & Automotive Solutions"
+      description="Learn about Samarveer Auto & Lubes and its mining, transportation, fuel supply and automotive product capabilities."
       path="/about"
+      jsonLd={{
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://samarveerautoandlubes.com/" },
+          { "@type": "ListItem", "position": 2, "name": "About", "item": "https://samarveerautoandlubes.com/about" },
+        ],
+      }}
     />
 
     <section className="co-section" id="company-overview">

@@ -25,9 +25,18 @@ const CoalSupply = () => {
 
    <>
     <SEO
-      title="Bulk Coal Supplier & Coal Trading | Samarveergroup"
-      description="Explore Samarveer Auto & Lubes for coal trading and bulk coal supply solutions. Contact our team for industrial coal procurement enquiries."
-      path="/mining-transportation/coal-supply-and-Trading"
+      title="Coal Transportation & Supply Company | Samarveer"
+      description="Coal supply, bulk coal transportation and fly ash logistics solutions for industrial, mining and thermal power customers."
+      path="/mining-transportation/coal-supply-and-trading"
+      jsonLd={{
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://samarveerautoandlubes.com/" },
+          { "@type": "ListItem", "position": 2, "name": "Mining & Transportation", "item": "https://samarveerautoandlubes.com/mining-transportation" },
+          { "@type": "ListItem", "position": 3, "name": "Coal Supply & Transportation", "item": "https://samarveerautoandlubes.com/mining-transportation/coal-supply-and-trading" },
+        ],
+      }}
     />
     
     <section className="cs-section" id="coal-supply-transportation">

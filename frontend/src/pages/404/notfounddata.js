@@ -11,8 +11,8 @@ export const notFoundContent = {
   quickLinksTitle: "Or explore these",
   quickLinks: [
     { label: "About Us", to: "/about", hint: "Company overview" },
-    { label: "Our Journey", to: "/about/journey", hint: "Milestones" },
-    { label: "Leadership", to: "/about/leadership", hint: "People & values" },
+    { label: "Our Journey", to: "/journey", hint: "Milestones" },
+    { label: "Mining & Transportation", to: "/mining-transportation", hint: "Mining and logistics services" },
     { label: "Careers", to: "/career", hint: "Join our team" },
     { label: "Contact", to: "/contact", hint: "Send an enquiry" },
   ],

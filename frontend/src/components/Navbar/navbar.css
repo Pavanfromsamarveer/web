@@ -404,6 +404,152 @@
   border: 0;
 }
 
+/* ========== FESTIVE THEME (Christmas + New Year) ========== */
+.site-header.theme-festive {
+  --holly: #a8102a;
+  --pine: #0f5c46;
+  --gold: #e8c46a;
+}
+
+/* Top bar with snowfall */
+.theme-festive .navbar-topbar {
+  position: relative;
+  overflow: hidden;
+  color: #ffffff;
+  background: linear-gradient(90deg, var(--holly), #0b1424 45%, #0b1424 55%, var(--pine));
+}
+
+.theme-festive .navbar-topbar::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.55;
+  background-image:
+    radial-gradient(1.5px 1.5px at 20px 8px, #fff 98%, transparent),
+    radial-gradient(1px 1px at 70px 26px, #fff 98%, transparent),
+    radial-gradient(2px 2px at 120px 16px, #fff 98%, transparent);
+  background-size: 140px 34px;
+  animation: festive-snow 6s linear infinite;
+}
+
+.theme-festive .navbar-topbar-inner { position: relative; }
+
+/* Ribbon edge */
+.theme-festive .navbar-main {
+  border-radius: 0;
+  background: linear-gradient(180deg, #ffffff 60%, #f4f8fb);
+}
+
+.theme-festive .navbar-main::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 3px;
+  background: repeating-linear-gradient(
+    120deg,
+    var(--holly) 0 18px, var(--gold) 18px 24px,
+    var(--pine) 24px 42px, var(--gold) 42px 48px
+  );
+}
+
+
+
+/* ===== Performance fixes (keep this last) ===== */
+
+/* Move the snow with transform, not background-position */
+.theme-festive .navbar-topbar::before {
+  inset: -34px 0 0;
+  animation: festive-snow-smooth 8s linear infinite;
+}
+
+@keyframes festive-snow-smooth {
+  to { transform: translate3d(0, 34px, 0); }
+}
+
+/* Only every second bulb twinkles */
+.festive-lights span { animation: none; }
+
+.festive-lights span:nth-child(odd) {
+  animation: festive-glow 3s ease-in-out infinite;
+}
+
+@media (max-width: 850px) {
+  .festive-lights span:nth-child(n + 13) { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .theme-festive .navbar-topbar::before,
+  .festive-lights span:nth-child(odd) { animation: none; }
+}
+
+/* Links, menus, button */
+.theme-festive .navbar-link:hover,
+.theme-festive .navbar-link-active {
+  color: var(--holly);
+  background: #fbf1f2;
+}
+
+.theme-festive .navbar-dropdown,
+.theme-festive .navbar-submenu { border-top-color: var(--holly); }
+
+.theme-festive .navbar-dropdown-heading { color: var(--pine); }
+
+.theme-festive .navbar-cta {
+  border-radius: 999px;
+  color: #ffffff;
+  background: var(--holly);
+  box-shadow: 0 0 0 2px #fff, 0 0 0 4px var(--gold);
+}
+
+.theme-festive .navbar-cta:hover {
+  color: #ffffff;
+  background: var(--pine);
+}
+
+/* Light string below the header */
+.festive-lights {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  z-index: 1;
+  display: flex;
+  justify-content: space-between;
+  height: 18px;
+  padding: 0 8px;
+  overflow: hidden;
+  pointer-events: none;
+  border-top: 1px solid #33483f;
+}
+
+.festive-lights span {
+  --bulb: #e5233d;
+  flex: 0 0 8px;
+  height: 12px;
+  margin-top: 2px;
+  border-radius: 50% 50% 50% 50% / 40% 40% 60% 60%;
+  background: var(--bulb);
+  box-shadow: 0 2px 8px var(--bulb);
+  animation: festive-glow 2.4s ease-in-out infinite;
+}
+
+.festive-lights span:nth-child(4n + 2) { --bulb: #f2b632; animation-delay: 0.6s; }
+.festive-lights span:nth-child(4n + 3) { --bulb: #16a06f; animation-delay: 1.2s; }
+.festive-lights span:nth-child(4n) { --bulb: #3b82f6; animation-delay: 1.8s; }
+
+@media (max-width: 850px) {
+  .festive-lights span:nth-child(n + 25) { display: none; }
+}
+
+@keyframes festive-glow { 50% { opacity: 0.35; } }
+@keyframes festive-snow { to { background-position: 0 34px; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .festive-lights span,
+  .theme-festive .navbar-topbar::before { animation: none; }
+}
+
 /* =========================
    NARROW DESKTOP / TABLET
 ========================= */

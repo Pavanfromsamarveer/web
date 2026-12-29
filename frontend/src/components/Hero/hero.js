@@ -1,40 +1,70 @@
-
+import { useEffect, useRef, useState } from "react";
 import { ArrowRight, MoveDown } from "lucide-react";
 import "./hero.css";
 
 const heroFeatures = [
-  {
-    number: "01",
-    title: "Mining & Earthwork",
-    description: "Industrial operations",
-  },
-  {
-    number: "02",
-    title: "Coal Supply",
-    description: "Supply & transportation",
-  },
-  {
-    number: "03",
-    title: "Auto & Lubricants",
-    description: "Parts & products",
-  },
+  { number: "01", title: "Mining & Earthwork", description: "Industrial operations" },
+  { number: "02", title: "Coal & Mineral Logistics", description: "Bulk supply & transportation" },
+  { number: "03", title: "Industrial Products", description: "Parts & lubricants" },
 ];
 
+/* Festive look from 15 Dec 2026 to 5 Jan 2027, then switches off by itself */
+function getSeason(now = new Date()) {
+  if (now < new Date(2026, 11, 15) || now >= new Date(2027, 0, 6)) return null;
+  if (now < new Date(2026, 11, 26)) return "Merry Christmas from Samarveer";
+  if (now < new Date(2027, 0, 1)) return "Season's greetings. Welcome 2027";
+  return "Happy New Year 2027 from Samarveer";
+}
+
 function Hero() {
+  const videoRef = useRef(null);
+  const [videoReady, setVideoReady] = useState(false);
+  const greeting = getSeason();
+
+  useEffect(() => {
+    const video = videoRef.current;
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    // Keep the still image for reduced motion or data saver
+    if (!video || reduceMotion || navigator.connection?.saveData) return;
+
+    let observer;
+
+    const start = () => {
+      observer = new IntersectionObserver(([entry]) => {
+        if (entry.isIntersecting) {
+          if (!video.getAttribute("src")) video.src = "/images/Minebg.mp4";
+          video.play().catch(() => {}); // the poster stays if autoplay is blocked
+        } else {
+          video.pause(); // stop decoding when off screen
+        }
+      });
+      observer.observe(video);
+    };
+
+    // Load the video only after the rest of the page has loaded
+    if (document.readyState === "complete") start();
+    else window.addEventListener("load", start, { once: true });
+
+    return () => {
+      window.removeEventListener("load", start);
+      observer?.disconnect();
+    };
+  }, []);
+
   return (
-    <section className="hero" id="home">
+    <section className={`hero ${greeting ? "hero-festive" : ""}`} id="home">
       {/* Background video */}
       <video
-        className="hero-video"
-        autoPlay
+        ref={videoRef}
+        className={`hero-video ${videoReady ? "hero-video-ready" : ""}`}
         muted
         loop
         playsInline
-        preload="metadata"
+        preload="none"
         aria-hidden="true"
-      >
-        <source src="/images/Minebg.mp4" type="video/mp4" />
-      </video>
+        onPlaying={() => setVideoReady(true)}
+      />
 
       {/* Dark overlay for readable text */}
       <div className="hero-overlay" />
@@ -43,19 +73,19 @@ function Hero() {
         <div className="hero-content">
           <div className="hero-eyebrow">
             <span className="hero-eyebrow-line" />
-            <span>INDUSTRIAL SOLUTIONS & RESOURCE MANAGEMENT</span>
+            <span>{greeting ?? "INDUSTRIAL SOLUTIONS & RESOURCE MANAGEMENT"}</span>
           </div>
 
           <h1 className="hero-title">
-            Powering Progress
+            Complete Solutions for
             <br />
-            Through <span>Reliable Resources.</span>
+            <span>Coal Mining, Logistics & Mineral Transportation</span>
           </h1>
 
           <p className="hero-description">
-            From mining and earthwork to coal supply, transportation,
-            diesel, automotive parts and lubricants — we deliver
-            dependable solutions that keep businesses moving forward.
+            Integrated mining, overburden removal, coal supply,
+            heavy equipment, bulk material transportation, diesel and
+            automotive product solutions for industrial operations.
           </p>
 
           <div className="hero-actions">
@@ -80,9 +110,7 @@ function Hero() {
           <div className="hero-features">
             {heroFeatures.map((feature) => (
               <div className="hero-feature" key={feature.number}>
-                <span className="hero-feature-number">
-                  {feature.number}
-                </span>
+                <span className="hero-feature-number">{feature.number}</span>
 
                 <div>
                   <h3>{feature.title}</h3>

@@ -73,7 +73,7 @@ export const mtContent = {
         "Support for regular and bulk requirements",
       ],
       image: { src: "./images/fleet-wide.jpeg", alt: "Samarveer fleet lined up for coal transportation" },
-      to: "/mining-transportation/coal-supply-and-Trading",
+      to: "/mining-transportation/coal-supply-and-trading",
       cta: "Explore Coal Supply & Trading",
     },
     {

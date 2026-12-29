@@ -17,9 +17,17 @@ const AutoParts = () => {
 
    <>
     <SEO 
-      title = "HCV/LCV & Automotive Spare Parts & Lubricants Supplier | Samarveergroup"
-      description = "Discover Samarveer's range of HCV and LCV spare parts, automotive lubricants, commercial vehicle tyres, batteries, industrial bearings and essential vehicle components for wholesale and institutional buyers."
+      title="Commercial Vehicle Spare Parts & Lubricants | Samarveer"
+      description="Commercial vehicle spare parts, automotive lubricants, tyres and batteries for HCV and LCV requirements."
       path = "/autoparts-and-lubricants"
+      jsonLd={{
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://samarveerautoandlubes.com/" },
+          { "@type": "ListItem", "position": 2, "name": "Commercial Vehicle Parts & Lubricants", "item": "https://samarveerautoandlubes.com/autoparts-and-lubricants" },
+        ],
+      }}
     />
 
     <section className="ap-section" id="auto-parts-lubricants">

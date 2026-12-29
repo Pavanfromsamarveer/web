@@ -106,6 +106,6 @@ export const applyForm = {
 
 export const contact = {
   phone: "",
-  email: "Info@samarveerautoandlube.com",
+  email: "hr@samarveerautoandlube.com",
   hqLabel: "Corporate Office: Delhi",
 };

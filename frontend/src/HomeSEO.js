@@ -1,11 +1,29 @@
 import SEO from "./components/SEO/SEO";
 
 function HomeSEO() {
+  const jsonLd = [
+    {
+      "@context": "https://schema.org",
+      "@type": "Organization",
+      "name": "Samarveer Auto & Lubes Pvt. Ltd.",
+      "url": "https://samarveerautoandlubes.com",
+      "logo": "https://samarveerautoandlubes.com/logo.png",
+      "email": "Info@samarveerautoandlube.com",
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "name": "Samarveer Auto & Lubes Pvt. Ltd.",
+      "url": "https://samarveerautoandlubes.com/",
+    },
+  ];
+
   return (
     <SEO
-      title="Samarveer Auto & Lubes Pvt. Ltd. | Automotive, Mining & Transportation"
-      description="Discover Samarveer Auto & Lubes Pvt. Ltd. for automotive spare parts, lubricants, overburden removal, mining services, coal supply and transportation solutions."
+      title="Coal Mining, Logistics & Mineral Transportation | Samarveer"
+      description="Samarveer provides integrated coal mining support, overburden removal, coal and mineral transportation, industrial fuel and automotive product solutions."
       path="/"
+      jsonLd={jsonLd}
     />
   );
 }

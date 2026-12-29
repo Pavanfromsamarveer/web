@@ -1,6 +1,7 @@
 import React from "react";
 import { Link, useNavigate, useLocation } from "react-router-dom";
 import { notFoundContent as c } from "./notfounddata";
+import SEO from "../../components/SEO/SEO";
 import "./notfound.css";
 
 const Gear = ({ className }) => (
@@ -17,6 +18,13 @@ const NotFound = () => {
   const { pathname } = useLocation();
 
   return (
+    <>
+    <SEO
+      title="Page Not Found | Samarveer"
+      description="The requested page could not be found. Explore Samarveer's mining, transportation and industrial services."
+      path={pathname}
+      noIndex
+    />
     <main className="nf" role="main">
       <div className="nf__bg" aria-hidden="true" />
 
@@ -67,6 +75,7 @@ const NotFound = () => {
         </div>
       </section>
     </main>
+    </>
   );
 };
 

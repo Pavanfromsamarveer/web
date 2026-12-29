@@ -112,6 +112,30 @@ const buildJD = (job) => {
 };
 /* ---------- end job description helpers ---------- */
 
+/* ---------- New Year 2027 decoration (hides after 5 January) ---------- */
+const NewYearHero = () => {
+  if (new Date() >= new Date(2027, 0, 6)) return null;
+  return (
+    <>
+      <div className="cr-confetti" aria-hidden="true">
+        {Array.from({ length: 10 }, (_, i) => (
+          <i key={i} style={{ left: `${5 + i * 10}%`, animationDelay: `${-i * 0.9}s` }} />
+        ))}
+      </div>
+
+      <p className="cr-greeting">✨ Happy New Year: start your next chapter with us</p>
+
+      <div className="cr-year" role="img" aria-label="2027">
+        <div className="cr-year-spin" aria-hidden="true">
+          {Array.from({ length: 8 }, (_, i) => (
+            <span key={i} style={{ transform: `translateZ(${-i * 3}px)` }}>2027</span>
+          ))}
+        </div>
+      </div>
+    </>
+  );
+};
+
 const Icon = ({ icon, img, alt = "" }) =>
   img ? <img src={img} alt={alt} className="cr-icon-img" loading="lazy" /> : <i className={icon} aria-hidden="true" />;
 
@@ -428,10 +452,10 @@ const Career = () => {
   return (
    <>
     <SEO
-     
-     title="Career SamarveerGroup"
-     description= " We are mostly looking peoples to join us, You can apply job here we have openings if not always you can submit,  Give you career path into Bright with us | PAN INDIA"
+     title="Careers at Samarveer | Mining & Industrial Jobs"
+     description="View current job openings and apply to join Samarveer's mining, logistics, fuel and automotive operations."
      path="/career"
+     noIndex={false}
     />
 
     <section className="cr-section" id="career">
@@ -440,6 +464,8 @@ const Career = () => {
         {pageHeader.heroImg && <img className="cr-hero-img" src={pageHeader.heroImg} alt="" aria-hidden="true" />}
         <div className="cr-wrap cr-hero-inner">
           <div className="cr-hero-copy">
+            <NewYearHero />
+
             <nav className="cr-breadcrumb" aria-label="Breadcrumb">
               {pageHeader.breadcrumb.map((b, i) => (
                 <React.Fragment key={b.label}>

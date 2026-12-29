@@ -9,9 +9,33 @@ const Icon = ({ cls }) => <i className={cls} aria-hidden="true" />;
 const MiningTransportation = () => (
  <>
   <SEO
-    title="Mining & Transportation Solutions | SamarveerGroups"
-    description="India's Best Mining and Transportation Solution Provide, Delivering integrated mining, earthwork, coal supply and transportation solutions with a focus on operational efficiency, dependable execution and industrial requirements."
+    title="Mining & Transportation Solutions in India | Samarveer"
+    description="Explore integrated mining, overburden removal, coal transportation and industrial fuel supply services from Samarveer."
     path="/mining-transportation"
+    jsonLd={{
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Service",
+          "name": "Mining and Transportation Solutions",
+          "serviceType": "Mining, overburden removal, coal transportation and industrial fuel supply",
+          "provider": {
+            "@type": "Organization",
+            "name": "Samarveer Auto & Lubes Pvt. Ltd.",
+            "url": "https://samarveerautoandlubes.com/",
+          },
+          "areaServed": { "@type": "Country", "name": "India" },
+          "url": "https://samarveerautoandlubes.com/mining-transportation",
+        },
+        {
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://samarveerautoandlubes.com/" },
+            { "@type": "ListItem", "position": 2, "name": "Mining & Transportation", "item": "https://samarveerautoandlubes.com/mining-transportation" },
+          ],
+        },
+      ],
+    }}
   />
 
   <main className="mt-section">

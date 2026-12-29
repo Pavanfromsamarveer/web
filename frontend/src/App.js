@@ -24,13 +24,16 @@ import AutoParts from "./pages/Autoparts/autoparts";
 import NotFound from "./pages/404/notfound";
 import Fleet from "./components/Fleets/fleets";
 import MiningTransportation from "./pages/miningandtransportation/miningandtransportation";
+import SEO from "./components/SEO/SEO";
 import { Analytics } from "@vercel/analytics/react"
+import { SpeedInsights } from "@vercel/speed-insights/react"
+
 
 function HomePage() {
   return (
     <>
       <main>
-
+        <SpeedInsights />
         <Analytics/>
         <Hero />
         <About />
@@ -49,6 +52,8 @@ function HomePage() {
 function App() {
   return (
    <>
+    <SpeedInsights />
+    
     <Analytics/>
     <Navbar />
     
@@ -64,22 +69,60 @@ function App() {
       />
       
       <Route path="/about" element={<CompanyOverview />} />
-      <Route path= "/services" element={<Services/>}/>
+      <Route path="/services" element={
+        <>
+          <SEO
+            title="Mining, Transportation & Automotive Services | Samarveer"
+            description="Explore Samarveer's mining, overburden removal, coal and fly ash transportation, fuel supply and commercial vehicle product services."
+            path="/services"
+          />
+          <Services />
+        </>
+      } />
       <Route path="/journey" element={<Journey/>}/>
       <Route path="/mining-transportation/overburden-removal" element={<MiningEarthwork/>} />
-      <Route path="/mining-transportation/coal-supply-and-Trading" element={<CoalSupply/>} />
+      <Route path="/mining-transportation/coal-supply-and-trading" element={<CoalSupply />} />
       <Route path="/mining-transportation/diesel-and-fuel-supply" element={<DieselSupply/>} />
       <Route path="/career" element={<Career/>}/>
       <Route path="/autoparts-and-lubricants" element={<AutoParts/>}/>
-      <Route path="/contact" element={<Contact/>}/>
+      <Route path="/contact" element={
+        <>
+          <SEO
+            title="Contact Samarveer | Mining & Industrial Service Enquiries"
+            description="Contact Samarveer for mining, overburden removal, coal transportation, fuel supply and automotive product enquiries."
+            path="/contact"
+          />
+          <Contact />
+        </>
+      }/>
       <Route path="/mining-transportation" element={<MiningTransportation/>}/>
-      <Route path="/admin" element={<AdminLogin />} />
+      <Route path="/admin" element={
+        <>
+          <SEO title="Admin Login | Samarveer" description="Samarveer website administration." noIndex />
+          <AdminLogin />
+        </>
+      } />
 
       <Route
         path="/admin/dashboard"
-        element={<AdminDashboard />}
+        element={
+          <>
+            <SEO title="Admin Dashboard | Samarveer" description="Samarveer administration dashboard." noIndex />
+            <AdminDashboard />
+          </>
+        }
       />
-      <Route path="/location" element={<Serve/>}/>
+      <Route path="/location" element={
+        <>
+          <SEO
+            title="Samarveer Operational Locations"
+            description="Information about Samarveer's service locations and operational network."
+            path="/location"
+            noIndex
+          />
+          <Serve />
+        </>
+      }/>
 
       <Route
         path="*"

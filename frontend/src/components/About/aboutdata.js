@@ -1,8 +1,8 @@
 
 export const aboutData = {
   eyebrow: "WHO WE ARE",
-  title: "YOUR TRUSTED PARTNER IN",
-  highlightedTitle: "COMMERCIAL VEHICLE SOLUTIONS",
+  title: "INTEGRATED SOLUTIONS FOR",
+  highlightedTitle: "MINING & INDUSTRIAL LOGISTICS",
   description:
     "Samarveer Auto & Lubes Pvt. Ltd. brings together industrial services, mining and earthwork, coal supply and transportation, diesel supply, automotive spare parts, and lubricants to support businesses across demanding sectors.",
   secondaryDescription:

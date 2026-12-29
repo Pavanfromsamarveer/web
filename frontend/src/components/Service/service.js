@@ -38,16 +38,18 @@ const CheckIcon = () => (
   </svg>
 );
 
+/* ---------- Christmas + New Year: 15 Dec 2026 to 5 Jan 2027 ---------- */
+const isFestiveSeason = (now = new Date()) =>
+  now >= new Date(2026, 11, 15) && now < new Date(2027, 0, 6);
+
 /* ---------- one card ---------- */
 const ServiceCard = ({ item, basePath, onOpen }) => {
   const [imageFailed, setImageFailed] = useState(false);
 
-  // The link comes from servicedata.js (buttonLink), e.g. "/mining-transportation".
-  // Only if a service has no buttonLink do we fall back to basePath + id.
+  // The link comes from servicedata.js; basePath + id is only the fallback.
   const href = item.buttonLink || `${basePath}/${item.id}`;
 
   // If the parent passes onOpen, it replaces normal navigation.
-  // Don't pass it if you want the links to open their routes.
   const handleClick = (event) => {
     if (onOpen) {
       event.preventDefault();
@@ -68,7 +70,7 @@ const ServiceCard = ({ item, basePath, onOpen }) => {
         ) : (
           <img
             src={item.image}
-            alt=""
+            alt={`${item.title} services by Samarveer`}
             loading="lazy"
             decoding="async"
             onError={handleImageError}
@@ -118,10 +120,19 @@ const ServiceCard = ({ item, basePath, onOpen }) => {
 /* ---------- section ---------- */
 const Services = ({ lang = "en", basePath = "", onOpen }) => {
   const { section, services } = servicesData;
+  const festive = isFestiveSeason();
 
   return (
-    <section className="svc" lang={lang} aria-labelledby="svc-heading">
+    <section
+      className={`svc ${festive ? "svc-festive" : ""}`}
+      lang={lang}
+      aria-labelledby="svc-heading"
+    >
       <div className="svc__intro">
+        {festive && (
+          <p className="svc__greeting">🎄 Merry Christmas & Happy New Year 2027 ✨</p>
+        )}
+
         <p className="svc__eyebrow">{section.eyebrow}</p>
 
         <h2 id="svc-heading" className="svc__section-title">

@@ -4,14 +4,14 @@
 
 export const bannerContent = {
   tag: "HEAVY LOGISTICS SERVICES",
-  title: "Our Summary",
+  title: "Integrated Mining & Logistics",
   lines: [
-    "Reliable road, rail & multimodal mining supply chain solutions.",
-    "Equipped with modern JCB fleets, dumpers & heavy bulkers.",
+    "Road, rail and coordinated logistics for bulk mining materials.",
+    "Heavy equipment and transport support for mining operations.",
   ],
   stats: [
-    { id: "operations", icon: "check", tone: "orange", title: "24/7 Mining Operations", text: "Real-time GPS Monitored" },
-    { id: "fleet",      icon: "plus",  tone: "gold",   title: "Modern JCB & Bulker Fleet", text: "Safety & Zero Delay Assured" },
+    { id: "operations", icon: "check", tone: "orange", title: "Mining Operations Support", text: "Planned site and material movement" },
+    { id: "fleet",      icon: "plus",  tone: "gold",   title: "Heavy Equipment & Bulk Transport", text: "Support for operational requirements" },
   ],
   labels: {
     stats: "Service highlights",

@@ -265,6 +265,61 @@
   transform: translateY(4px);
 }
 
+
+/* ===== Smooth video ===== */
+.hero {
+  /* still image shown until the video plays */
+  background: #0b1424 url("../../../public/obremoval.webp") center / cover no-repeat;
+}
+
+.hero-video {
+  height: 100%;
+  opacity: 0;
+  transition: opacity 0.6s ease;
+}
+
+.hero-video-ready { opacity: 1; }
+
+/* ===== Festive hero ===== */
+.hero-festive .hero-eyebrow,
+.hero-festive .hero-title span { color: #e8c46a; }
+
+.hero-festive .hero-eyebrow-line {
+  background: linear-gradient(90deg, #d7263d, #e8c46a, #16a06f);
+}
+
+.hero-festive .hero-button-primary {
+  border-color: #b3122d;
+  background: #b3122d;
+  color: #ffffff;
+}
+
+.hero-festive::after {
+  content: "";
+  position: absolute;
+  inset: -200px 0 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0.4;
+  background-image:
+    radial-gradient(2px 2px at 30px 40px, #fff 98%, transparent),
+    radial-gradient(1.5px 1.5px at 130px 120px, #fff 98%, transparent);
+  background-size: 200px 200px;
+  animation: hero-snow 14s linear infinite;
+}
+
+@keyframes hero-snow { to { transform: translate3d(0, 200px, 0); } }
+
+@media (max-width: 600px) {
+  .hero-festive::after { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-festive::after { animation: none; }
+  .hero-video { transition: none; }
+}
+
+
 @keyframes heroFadeIn {
   from {
     opacity: 0;

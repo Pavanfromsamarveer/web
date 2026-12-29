@@ -16,9 +16,18 @@ const MiningEarthwork = () => {
   return (
    <>
       <SEO
-        title="Overburden Removal & OBR Services | Samarveer Groups"
-        description="Explore Samarveer's overburden removal (Ob-Removal), Mining exacavation and earthmoving capabilities. Constact our team for mining and transportation project enwuires."
+        title="Overburden Removal Contractor | Mining Earthwork | Samarveer"
+        description="Overburden removal, excavation and mining earthwork services supporting efficient open-cast mining operations."
         path="/mining-transportation/overburden-removal"
+        jsonLd={{
+          "@context": "https://schema.org",
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://samarveerautoandlubes.com/" },
+            { "@type": "ListItem", "position": 2, "name": "Mining & Transportation", "item": "https://samarveerautoandlubes.com/mining-transportation" },
+            { "@type": "ListItem", "position": 3, "name": "Overburden Removal", "item": "https://samarveerautoandlubes.com/mining-transportation/overburden-removal" },
+          ],
+        }}
       />
    
     <section className="me-section" id="mining-earthwork">

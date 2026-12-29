@@ -28,7 +28,7 @@ export const navbarData = [
       },
       {
         label: "Coal Supply and Transportation",
-        href: "/mining-transportation/coal-supply-and-Trading",
+        href: "/mining-transportation/coal-supply-and-trading",
       },
       {
         label: "Diesel Supply & Fuel Station",

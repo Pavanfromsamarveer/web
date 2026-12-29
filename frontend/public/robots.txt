@@ -4,4 +4,4 @@ Allow: /
 Disallow: /admin
 Disallow: /admin/
 
-Sitemap: https://www.samarveerautoandlubes.com/sitemap.xml
+Sitemap: https://samarveerautoandlubes.com/sitemap.xml

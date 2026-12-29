@@ -4,10 +4,38 @@ import { Menu, X, ChevronDown, ChevronRight, Phone, ArrowUpRight } from "lucide-
 import { navbarData, navbarConfig } from "./navbardata";
 import "./navbar.css";
 
+/* ---------- Festive theme: switches on and off by date ---------- */
+const NEW_YEAR = 2027;
+const BULBS = 24;
+
+function getFestiveTheme(now = new Date()) {
+  const christmasStart = new Date(NEW_YEAR - 1, 11, 15);
+  const newYearStart = new Date(NEW_YEAR - 1, 11, 26);
+  const end = new Date(NEW_YEAR, 0, 6); // normal theme from 6 Jan
+
+  if (now < christmasStart || now >= end) return null;
+
+  if (now < newYearStart) {
+    return { message: "🎄 Merry Christmas from Samarveer Auto & Lubes" };
+  }
+
+  const days = Math.ceil((new Date(NEW_YEAR, 0, 1) - now) / 86400000);
+
+  if (days > 0) {
+    return {
+      message: `🎆 ${days} ${days === 1 ? "day" : "days"} to ${NEW_YEAR}. Season's greetings from Samarveer!`,
+    };
+  }
+
+  return { message: `🎉 Happy New Year ${NEW_YEAR}! Wishing you safe journeys` };
+}
+
 function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [openDropdown, setOpenDropdown] = useState(null); // top-level: "Services", "Products"...
   const [openSub, setOpenSub] = useState(null); // nested: "Products/Lubricants"...
+
+  const festive = getFestiveTheme();
 
   const closeMenu = () => {
     setMobileOpen(false);
@@ -25,10 +53,10 @@ function Navbar() {
   };
 
   return (
-    <header className="site-header">
+    <header className={`site-header ${festive ? "theme-festive" : ""}`}>
       <div className="navbar-topbar">
         <div className="navbar-container navbar-topbar-inner">
-          <span>{navbarConfig.topbarMessage}</span>
+          <span>{festive ? festive.message : navbarConfig.topbarMessage}</span>
 
           <a href={navbarConfig.ctaHref} className="navbar-topbar-link">
             {navbarConfig.enquiryLabel}
@@ -40,7 +68,7 @@ function Navbar() {
       <nav className="navbar-main" aria-label="Main navigation">
         <div className="navbar-container navbar-inner">
           <a
-            href="#home"
+            href="/"
             className="navbar-brand"
             onClick={closeMenu}
             aria-label="Samarveer Auto and Lubes home"
@@ -198,6 +226,15 @@ function Navbar() {
           </div>
         </div>
       </nav>
+
+      {/* Decorative light string: hidden from screen readers */}
+      {festive && (
+        <div className="festive-lights" aria-hidden="true">
+          {Array.from({ length: BULBS }, (_, i) => (
+            <span key={i} />
+          ))}
+        </div>
+      )}
     </header>
   );
 }

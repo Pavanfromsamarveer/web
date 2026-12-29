@@ -17,7 +17,7 @@ const visionData = {
   vision: {
     title: "OUR VISION",
     text:
-      "To overcome sector challenges by swiftly reaching every small and large business across the country, ensuring our solutions are accessible and impactful for all.",
+      "To support mining and industrial customers with practical, dependable solutions across essential resource, logistics and equipment requirements.",
   },
 
   mission: {
