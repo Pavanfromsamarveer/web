@@ -1,5 +1,5 @@
 
-import React, { useEffect, useRef, useState } from "react";
+import React, { useCallback, useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 
 import { newYearPopupData as data } from "./data";
@@ -8,7 +8,7 @@ import "./NewYearPopup.css";
 
 // Live New Year countdown
 const NewYearCountdown = ({ config }) => {
-  const calculateTime = () => {
+  const calculateTime = useCallback(() => {
     const difference =
       new Date(config.targetDate).getTime() - Date.now();
 
@@ -29,7 +29,7 @@ const NewYearCountdown = ({ config }) => {
       seconds: Math.floor((difference / 1000) % 60),
       completed: false,
     };
-  };
+  }, [config.targetDate]);
 
   const [time, setTime] = useState(calculateTime);
 
@@ -39,7 +39,7 @@ const NewYearCountdown = ({ config }) => {
     }, 1000);
 
     return () => clearInterval(timer);
-  }, [config.targetDate]);
+  }, [calculateTime]);
 
   if (time.completed) {
     return (

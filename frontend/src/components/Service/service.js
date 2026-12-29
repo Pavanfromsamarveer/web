@@ -57,11 +57,6 @@ const ServiceCard = ({ item, basePath, onOpen }) => {
     }
   };
 
-  const handleImageError = () => {
-    console.warn(`Service image not found: ${item.image}`);
-    setImageFailed(true);
-  };
-
   return (
     <article className="svc__card">
       <div className="svc__media">
